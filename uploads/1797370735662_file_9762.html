@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TOKYO NUMBER PANEL</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI',Roboto,sans-serif; }
+  body { background:#0a0a0f; color:#fff; min-height:100vh; }
+
+  /* ===== HALAMAN 1: WELCOME ===== */
+  #page-welcome {
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    min-height:100vh; padding:20px; gap:25px;
+    background:linear-gradient(135deg,#0a0a0f,#14141f);
+  }
+  .video-box {
+    width:100%; max-width:720px; aspect-ratio:16/9;
+    background:#000; border-radius:16px; overflow:hidden;
+    box-shadow:0 0 40px rgba(0,200,255,0.25);
+    border:1px solid rgba(0,200,255,0.3);
+  }
+  .video-box video { width:100%; height:100%; object-fit:cover; }
+  .btn {
+    padding:14px 42px; font-size:17px; font-weight:700; letter-spacing:1px;
+    border:none; border-radius:12px; cursor:pointer; transition:.25s;
+    background:linear-gradient(90deg,#00c8ff,#7b2fff); color:#fff;
+    box-shadow:0 0 25px rgba(0,200,255,0.5);
+  }
+  .btn:hover { transform:scale(1.06); box-shadow:0 0 40px rgba(123,47,255,0.8); }
+  .btn:active { transform:scale(0.97); }
+
+  /* ===== HALAMAN 2: INPUT NAMA ===== */
+  #page-name {
+    display:none; flex-direction:column; align-items:center; justify-content:center;
+    min-height:100vh; padding:20px; gap:22px;
+    background:linear-gradient(135deg,#0a0a0f,#1a0a2a);
+  }
+  .name-label { font-size:20px; font-weight:600; text-align:center; color:#b8e8ff; }
+  .name-input {
+    width:100%; max-width:420px; padding:16px 20px; font-size:17px;
+    border-radius:12px; border:1px solid rgba(0,200,255,0.5);
+    background:rgba(0,0,0,0.5); color:#fff; outline:none;
+    box-shadow:0 0 15px rgba(0,200,255,0.2);
+  }
+  .name-input:focus { border-color:#00c8ff; box-shadow:0 0 25px rgba(0,200,255,0.6); }
+
+  /* ===== HALAMAN 3: PANEL ===== */
+  #page-panel {
+    display:none; min-height:100vh; padding:25px 15px 60px;
+    background:url('https://ganga--link--ghhzdp9sv8hk.code.run/i/y7zykrzvat.jpg') center/cover fixed no-repeat;
+  }
+  #page-panel::before {
+    content:''; position:fixed; inset:0; background:rgba(0,0,0,0.55); z-index:0;
+  }
+  .panel-content { position:relative; z-index:1; max-width:720px; margin:0 auto; display:flex; flex-direction:column; gap:22px; }
+  .panel-title {
+    text-align:center; font-size:26px; font-weight:800; letter-spacing:3px;
+    color:#fff; text-shadow:0 0 20px #00c8ff,0 0 40px #7b2fff;
+  }
+  .user-box {
+    background:rgba(0,0,0,0.65); border:1px solid rgba(0,200,255,0.45);
+    border-radius:14px; padding:18px 22px; backdrop-filter:blur(8px);
+    box-shadow:0 0 25px rgba(0,200,255,0.25);
+  }
+  .user-box p { font-size:16px; margin:6px 0; }
+  .user-box span.val { color:#00e5ff; font-weight:700; }
+
+  .otp-box {
+    background:rgba(0,0,0,0.7); border:1px solid rgba(0,200,255,0.45);
+    border-radius:14px; padding:18px; backdrop-filter:blur(8px);
+    box-shadow:0 0 25px rgba(0,200,255,0.2);
+    max-height:70vh;
+    display:flex;
+    flex-direction:column;
+  }
+  .otp-box h3 { font-size:15px; margin-bottom:12px; color:#00e5ff; letter-spacing:1px; flex-shrink:0; }
+  .otp-list {
+    display:flex; flex-direction:column; gap:10px;
+    overflow-y:auto; flex:1; padding-right:4px;
+    scrollbar-width:thin;
+    scrollbar-color:#00c8ff rgba(0,0,0,0.3);
+  }
+  .otp-list::-webkit-scrollbar { width:6px; }
+  .otp-list::-webkit-scrollbar-track { background:rgba(0,0,0,0.3); border-radius:3px; }
+  .otp-list::-webkit-scrollbar-thumb { background:#00c8ff; border-radius:3px; }
+  .otp-item {
+    background:rgba(0,200,255,0.08); border-left:3px solid #00c8ff;
+    border-radius:8px; padding:12px 14px; font-size:14px; line-height:1.6;
+    animation:fadeIn .4s ease;
+  }
+  .otp-item b { color:#00e5ff; }
+  .otp-empty { color:#888; font-size:14px; text-align:center; padding:20px; }
+  @keyframes fadeIn { from{opacity:0; transform:translateY(-8px);} to{opacity:1; transform:translateY(0);} }
+  .status-dot {
+    display:inline-block; width:9px; height:9px; border-radius:50%;
+    background:#00ff88; margin-right:6px; box-shadow:0 0 10px #00ff88;
+    animation:pulse 1.5s infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:.4;} }
+</style>
+</head>
+<body>
+
+<!-- ===== HALAMAN 1: WELCOME ===== -->
+<div id="page-welcome">
+  <div class="video-box">
+    <video autoplay muted loop playsinline>
+      <source src="https://raw.githubusercontent.com/IkyyEzzXD/IkyyGantengPoll/main/uploads/1797147294843_file_9585.mp4" type="video/mp4">
+    </video>
+  </div>
+  <button class="btn" onclick="goToName()">Open to web</button>
+</div>
+
+<!-- ===== HALAMAN 2: INPUT NAMA ===== -->
+<div id="page-name">
+  <p class="name-label">Masukan nama kamu untuk bergabung ke website</p>
+  <input class="name-input" id="inputName" type="text" placeholder="Nama kamu..." maxlength="30">
+  <button class="btn" onclick="submitName()">Done</button>
+</div>
+
+<!-- ===== HALAMAN 3: PANEL ===== -->
+<div id="page-panel">
+  <div class="panel-content">
+    <h1 class="panel-title">TOKYO NUMBER PANEL</h1>
+
+    <div class="user-box">
+      <p>Nama: <span class="val" id="displayName">-</span></p>
+      <p>Status: <span class="val">pengguna</span></p>
+    </div>
+
+    <div class="otp-box">
+      <h3><span class="status-dot" id="statusDot" style="display:none;"></span>PESAN OTP TOKYO</h3>
+      <div class="otp-list" id="otpList">
+        <div class="otp-empty">Belum ada pesan OTP...</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ===== KONFIGURASI =====
+  // GANTI dengan URL panel bot kamu (contoh: http://123.45.67.89:3001)
+  const BRIDGE_URL = 'http://ambapanel.skylow.eu.cc:2176';
+
+  let userName = '';
+  let pollTimer = null;
+
+  function showPage(id) {
+    ['page-welcome','page-name','page-panel'].forEach(p => {
+      document.getElementById(p).style.display = 'none';
+    });
+    document.getElementById(id).style.display = (id === 'page-panel') ? 'block' : 'flex';
+  }
+
+  function goToName() { showPage('page-name'); }
+
+  function submitName() {
+    const val = document.getElementById('inputName').value.trim();
+    if (!val) { alert('Masukan nama dulu!'); return; }
+    userName = val;
+    document.getElementById('displayName').textContent = userName;
+    showPage('page-panel');
+    startPolling();
+  }
+
+  function sensorNomor(nomor) {
+    if (!nomor) return '****';
+    const s = String(nomor);
+    if (s.length <= 4) return '****';
+    return s.slice(0, 3) + '****' + s.slice(-3);
+  }
+
+  function startPolling() {
+    document.getElementById('statusDot').style.display = 'inline-block';
+    if (pollTimer) clearInterval(pollTimer);
+    pollTimer = setInterval(fetchOTP, 3000);
+    fetchOTP();
+  }
+
+  async function fetchOTP() {
+    try {
+      const res = await fetch(BRIDGE_URL + '/otp');
+      const data = await res.json();
+      if (!data.success || !data.otps) return;
+
+      const listEl = document.getElementById('otpList');
+      listEl.innerHTML = '';
+
+      if (data.otps.length === 0) {
+        listEl.innerHTML = '<div class="otp-empty">Belum ada pesan OTP...</div>';
+        return;
+      }
+
+      data.otps.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'otp-item';
+        div.innerHTML = `<b>${item.layanan}</b> ${sensorNomor(item.nomor)} ${item.negara}<br>Kode : <b>${item.kode}</b>`;
+        listEl.appendChild(div);
+      });
+    } catch (e) {
+      console.warn('Fetch OTP error:', e.message);
+    }
+  }
+</script>
+</body>
+</html>
