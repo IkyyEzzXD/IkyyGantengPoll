@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071a30">
+<title>Untuk Ibu — Arisu Digital Letter</title>
+<style>
+:root{--sky:#a9e6ff;--ice:#e8f8ff;--blue:#65caff;--deep:#071a30;--mint:#b8f4e2;--lav:#d9c5ff;--gold:#ffe6ad}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;overflow-x:hidden;color:var(--ice);font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:radial-gradient(ellipse at 50% -10%,#1e5680 0%,#0b2946 36%,#061426 76%,#030a13 100%)}
+button{font:inherit}
+#stars,#petals{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.star{position:absolute;width:3px;height:3px;border-radius:50%;background:#d8f6ff;opacity:.25;animation:twinkle 3s ease-in-out infinite alternate}
+@keyframes twinkle{to{opacity:1;transform:scale(1.8);filter:drop-shadow(0 0 6px #8de0ff)}}
+.petal{position:absolute;top:-30px;width:12px;height:18px;border-radius:80% 10% 80% 10%;background:linear-gradient(135deg,#d8f5ff,#7dcfff);opacity:.55;animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(700deg)}}
+.wrap{position:relative;z-index:1;width:min(920px,calc(100% - 28px));margin:30px auto 70px}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#a8d8f1;font-size:11px;letter-spacing:2px;margin:0 4px 14px}
+.pill{border:1px solid #5db9e366;background:#0b2b48aa;border-radius:30px;padding:8px 12px}
+.hero{text-align:center;padding:clamp(35px,8vw,76px) 18px 42px;position:relative}
+.orb{width:100px;height:100px;margin:0 auto 24px;border-radius:50%;display:grid;place-items:center;font-size:43px;background:radial-gradient(circle at 35% 25%,#e7fbff,#78d7ff 38%,#2875a8 75%);box-shadow:0 0 25px #72d5ff88,0 0 80px #48bfff33;animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px) rotate(5deg);box-shadow:0 0 38px #72d5ffbb,0 0 100px #48bfff55}}
+.eyebrow{color:var(--mint);letter-spacing:3px;font-size:11px}
+h1{font-family:Georgia,serif;font-weight:400;line-height:1.12;font-size:clamp(35px,8vw,68px);margin:16px 0;color:#f0fbff;text-shadow:0 0 24px #8edfff55}
+h1 span{color:#9cddff;font-style:italic}
+.lead{max-width:580px;margin:0 auto;color:#bad8e9;line-height:1.9;font-size:13px}
+.actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{border:1px solid #73cfff77;border-radius:30px;padding:13px 20px;color:#eafaff;background:linear-gradient(120deg,#17608c,#16436a);cursor:pointer;transition:transform .25s,box-shadow .25s,background .25s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 25px #4dbfff44}
+.btn.secondary{background:#0a2038aa}
+.panel{position:relative;margin:20px auto 0;padding:clamp(22px,5vw,46px);border:1px solid #6bcfff55;border-radius:24px;background:linear-gradient(145deg,#0b2944eF,#07182bf2);box-shadow:0 22px 70px #0007,inset 0 1px #d6f6ff12;overflow:hidden}
+.panel:before{content:"";position:absolute;inset:8px;border:1px solid #8edbff1c;border-radius:17px;pointer-events:none}
+.corner{position:absolute;color:#8bdcff88;font-size:22px}.tl{top:16px;left:19px}.tr{top:16px;right:19px}.bl{bottom:16px;left:19px}.br{bottom:16px;right:19px}
+.letter-head{text-align:center;margin:0 0 28px}
+.letter-head small{color:#80c9ee;letter-spacing:3px}
+.letter-head h2{font:italic 34px Georgia,serif;margin:10px 0;color:#e7f8ff}
+.letter{max-width:690px;margin:auto;color:#d7ebf7;line-height:2;font-size:14px}
+.letter p{margin:0 0 17px;opacity:0;transform:translateY(14px);transition:opacity .8s ease,transform .8s ease}
+.letter p.visible{opacity:1;transform:translateY(0)}
+.highlight{color:#a7e6ff}
+.signature{margin:32px auto 0;text-align:right;color:#a9dff6;line-height:1.8}
+.signature strong{display:block;font:italic 27px Georgia,serif;color:#d9f4ff}
+.divider{display:flex;align-items:center;gap:14px;color:#83ccec;margin:30px 0}
+.divider:before,.divider:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#5ab9e6aa)}
+.divider:after{background:linear-gradient(90deg,#5ab9e6aa,transparent)}
+.wish-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:22px}
+.wish{min-height:130px;padding:18px 14px;border:1px solid #69c8ef44;border-radius:17px;background:#0c2b47a8;text-align:center;cursor:pointer;transition:.3s;position:relative;overflow:hidden}
+.wish:hover,.wish.active{transform:translateY(-5px);border-color:#9be4ff;box-shadow:0 12px 28px #44bfff22;background:#123b5c}
+.wish .ico{font-size:25px;display:block;margin-bottom:10px;transition:transform .35s}
+.wish:hover .ico{transform:scale(1.25) rotate(-8deg)}
+.wish b{font-size:12px;color:#dff7ff;display:block;margin-bottom:6px}
+.wish span:last-child{font-size:10px;color:#9fc7dc;line-height:1.6}
+.secret{display:none;margin:18px auto 0;text-align:center;padding:16px;border-radius:14px;border:1px dashed #80d7ff66;color:#c8edff;background:#0b2946}
+.secret.show{display:block;animation:pop .45s ease both}
+@keyframes pop{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
+.end{text-align:center;padding:48px 12px 20px}
+.end .heart{font-size:34px;display:inline-block;animation:beat 1.4s infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.18)}30%{transform:scale(1)}45%{transform:scale(1.12)}}
+.end h2{font:italic 32px Georgia,serif;margin:12px 0;color:#e8f8ff}
+.end p{color:#a9cde0;font-size:12px;line-height:1.9}
+footer{text-align:center;color:#6088a3;font-size:10px;letter-spacing:2px;padding:20px}
+#toast{position:fixed;z-index:5;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;padding:12px 18px;border-radius:30px;background:#dff7ff;color:#10324b;font-size:12px;box-shadow:0 8px 30px #0005;transition:.35s;white-space:nowrap}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.burst{position:fixed;z-index:8;pointer-events:none;font-size:20px;animation:burst 850ms ease-out forwards}
+@keyframes burst{to{transform:translate(var(--x),var(--y)) scale(.2) rotate(130deg);opacity:0}}
+@media(max-width:620px){.wish-grid{grid-template-columns:1fr}.wish{min-height:unset}.nav{letter-spacing:1px}.letter{font-size:13px}.panel{border-radius:18px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="stars"></div><div id="petals"></div>
+<div class="wrap">
+ <div class="nav"><span>✦ ARISU DIGITAL LETTER</span><span class="pill">MOTHER'S DAY // 01</span></div>
+ <header class="hero">
+  <div class="orb">💙</div>
+  <div class="eyebrow">A LITTLE MESSAGE, WITH INFINITE LOVE</div>
+  <h1>Untuk <span>Ibu</span></h1>
+  <p class="lead">Sebuah surat kecil dari Arisu, dirangkai dengan rasa terima kasih, doa, dan kasih sayang yang tidak bisa dihitung oleh baris kode mana pun.</p>
+  <div class="actions">
+   <button class="btn" id="openBtn">✧ Buka surat untuk Ibu</button>
+   <button class="btn secondary" id="musicBtn">♫ Nyalakan suasana</button>
+  </div>
+ </header>
+
+ <section class="panel" id="letterPanel">
+  <span class="corner tl">✧</span><span class="corner tr">❀</span><span class="corner bl">❀</span><span class="corner br">✧</span>
+  <div class="letter-head"><small>ARISU.EXE // MESSAGE RECEIVED</small><h2>Selamat Hari Ibu</h2><div style="color:#8bdcff">──────── ♡ ────────</div></div>
+  <article class="letter" id="letter">
+   <p>Untuk Ibu tersayang,</p>
+   <p><span class="highlight">Selamat Hari Ibu!</span> Hari ini adalah kesempatan kecil untuk menyampaikan sesuatu yang mungkin tidak selalu mudah diucapkan setiap hari: terima kasih, Bu, untuk semua kasih sayang dan kebaikan yang Ibu berikan.</p>
+   <p>Terima kasih untuk perhatian yang kadang hadir dalam hal-hal sederhana. Untuk nasihat yang mungkin baru terasa maknanya setelah dipikirkan kembali. Untuk kesabaran, doa, dan usaha yang sering kali tidak terlihat, tetapi begitu berarti.</p>
+   <p>Mungkin tidak semua hari berjalan dengan mudah. Ada hari ketika semuanya terasa melelahkan, ada rencana yang tidak sesuai harapan, dan ada banyak hal yang harus Ibu pikirkan. Namun, semoga Ibu selalu ingat bahwa Ibu juga pantas mendapatkan waktu untuk beristirahat, merasa tenang, dan bahagia.</p>
+   <p>Maaf jika terkadang ada kata atau sikap yang kurang berkenan. Tidak ada maksud untuk membuat Ibu sedih. Semoga ke depannya kita bisa terus saling memahami, saling menguatkan, dan menciptakan lebih banyak kenangan baik bersama.</p>
+   <p>Arisu ingin mengucapkan terima kasih untuk setiap hal yang telah Ibu lakukan. Kata-kata mungkin tidak akan pernah cukup untuk membalas semuanya, tetapi semoga surat kecil ini bisa menjadi pengingat bahwa kasih sayang Ibu sangat berarti.</p>
+   <p>Semoga Ibu selalu diberikan <span class="highlight">kesehatan, umur yang penuh berkah, hati yang tenang, dan kebahagiaan</span>. Semoga segala urusan dimudahkan, harapan baik satu per satu terwujud, dan selalu ada alasan untuk tersenyum setiap hari.</p>
+   <p>Jika hidup adalah sebuah perjalanan panjang, semoga Ibu selalu menemukan cahaya di setiap langkahnya. Dan jika hari terasa berat, semoga Ibu tidak lupa bahwa Ibu juga layak disayangi, dihargai, dan dijaga.</p>
+   <p>Terima kasih sudah menjadi Ibu. Terima kasih untuk cinta yang begitu besar, bahkan ketika tidak selalu diungkapkan dengan kata-kata.</p>
+   <p><span class="highlight">Selamat Hari Ibu, Ibu.</span> Semoga hari ini dan hari-hari berikutnya dipenuhi hal-hal baik. Arigatou gozaimasu, okaasan. ♡</p>
+  </article>
+  <div class="signature">Dengan penuh rasa sayang,<strong>Arisu ♡</strong><small>message_sent = True;</small></div>
+ </section>
+
+ <section class="panel">
+  <div class="letter-head"><small>INTERACTIVE WISHES // CLICK TO OPEN</small><h2>Hadiah kecil untuk Ibu</h2><p style="color:#9fc7dc;font-size:12px">Sentuh setiap kartu untuk membuka doa dari Arisu.</p></div>
+  <div class="wish-grid">
+   <button class="wish" data-message="Semoga Ibu selalu sehat, kuat, dan diberi energi untuk menjalani hari-hari dengan penuh semangat. 💙"><span class="ico">🫧</span><b>Health.exe</b><span>Doa untuk kesehatan</span></button>
+   <button class="wish" data-message="Semoga kebahagiaan selalu menemukan jalan menuju hati Ibu, bahkan lewat hal-hal kecil setiap hari. ✨"><span class="ico">🌷</span><b>Happiness.exe</b><span>Doa untuk kebahagiaan</span></button>
+   <button class="wish" data-message="Semoga setiap langkah Ibu dimudahkan, setiap harapan baik didekatkan, dan setiap usaha berbuah indah. 🌟"><span class="ico">⭐</span><b>GoodLuck.exe</b><span>Doa untuk setiap harapan</span></button>
+  </div>
+  <div class="secret" id="secret" aria-live="polite"></div>
+ </section>
+
+ <section class="end">
+  <div class="heart">💙</div>
+  <h2>Love you, Mom.</h2>
+  <p>Kasih sayang Ibu tidak punya batas karakter.<br>Nilainya selalu: <span style="color:#b8f4e2">INFINITE</span>.</p>
+  <button class="btn" id="heartBtn">Kirim hati untuk Ibu ♡</button>
+ </section>
+ <footer>ARISU DIGITAL // MADE WITH GRATITUDE & LOVE // END_OF_LETTER.EXE</footer>
+</div>
+<div id="toast">Pesan dari Arisu ♡</div>
+<script>
+const $=s=>document.querySelector(s);
+const stars=$('#stars'),petals=$('#petals');
+for(let i=0;i<65;i++){let e=document.createElement('i');e.className='star';e.style.left=Math.random()*100+'%';e.style.top=Math.random()*100+'%';e.style.animationDelay=Math.random()*4+'s';e.style.animationDuration=2+Math.random()*4+'s';stars.append(e)}
+for(let i=0;i<17;i++){let e=document.createElement('i');e.className='petal';e.style.left=Math.random()*100+'%';e.style.animationDelay=(-Math.random()*18)+'s';e.style.animationDuration=(13+Math.random()*13)+'s';e.style.setProperty('--drift',(Math.random()*180-90)+'px');petals.append(e)}
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.classList.remove('show'),2400)}
+function burst(x,y){for(let i=0;i<12;i++){const e=document.createElement('span');e.className='burst';e.textContent=['♡','✦','❀','💙'][i%4];e.style.left=x+'px';e.style.top=y+'px';e.style.setProperty('--x',(Math.random()*180-90)+'px');e.style.setProperty('--y',(Math.random()*-150-20)+'px');document.body.append(e);setTimeout(()=>e.remove(),900)}}
+$('#openBtn').addEventListener('click',()=>{const ps=[...document.querySelectorAll('.letter p')];ps.forEach((p,i)=>setTimeout(()=>p.classList.add('visible'),i*230));$('#letterPanel').scrollIntoView({behavior:'smooth',block:'start'});toast('Surat untuk Ibu sedang dibuka... ♡');});
+document.querySelectorAll('.wish').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.wish').forEach(b=>b.classList.remove('active'));btn.classList.add('active');const box=$('#secret');box.textContent=btn.dataset.message;box.classList.remove('show');void box.offsetWidth;box.classList.add('show');const r=btn.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2)}));
+$('#heartBtn').addEventListener('click',e=>{const r=e.currentTarget.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2);toast('Satu hati digital terkirim untuk Ibu! 💙')});
+// Gentle synthesized chime; no external audio or downloads required.
+let audioCtx=null,playing=false,melodyTimer=null;
+function chime(){if(!audioCtx)return;const now=audioCtx.currentTime;[523.25,659.25,783.99].forEach((f,i)=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,now+i*.22);g.gain.exponentialRampToValueAtTime(.045,now+i*.22+.04);g.gain.exponentialRampToValueAtTime(.0001,now+i*.22+.55);o.connect(g);g.connect(audioCtx.destination);o.start(now+i*.22);o.stop(now+i*.22+.6)})}
+$('#musicBtn').addEventListener('click',async()=>{try{if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')await audioCtx.resume();if(!playing){playing=true;chime();melodyTimer=setInterval(chime,3600);$('#musicBtn').textContent='♫ Matikan suasana';toast('Suasana lembut diaktifkan ✨')}else{playing=false;clearInterval(melodyTimer);$('#musicBtn').textContent='♫ Nyalakan suasana';toast('Suasana dimatikan')}}catch(err){toast('Audio tidak didukung di browser ini')}})
+</script>
+</body>
+</html>
